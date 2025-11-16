@@ -1,0 +1,76 @@
+[gd_scene load_steps=6 format=3 uid="uid://ckcnn0nbyfo2b"]
+
+[ext_resource type="PackedScene" uid="uid://dor1lxkv1s8xu" path="res://player.tscn" id="1_5ukra"]
+[ext_resource type="PackedScene" uid="uid://4bnqpc0m0d5q" path="res://enemy.tscn" id="2_h6tgw"]
+[ext_resource type="PackedScene" uid="uid://cjla72b8twk0r" path="res://emotional_area.tscn" id="3_otuq6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1fkqn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqflk"]
+size = Vector2(1, 1)
+
+[node name="Main" type="Node2D"]
+
+[node name="RootCanvas" type="CanvasModulate" parent="."]
+
+[node name="EmotionalArea" parent="." instance=ExtResource("3_otuq6")]
+position = Vector2(83, -11)
+
+[node name="PlayerAttempte2" parent="." instance=ExtResource("1_5ukra")]
+position = Vector2(0, 4)
+gravity = 98.0
+run_speed = 20.0
+jump_speed = -40.0
+
+[node name="Camera2D" type="Camera2D" parent="PlayerAttempte2"]
+position = Vector2(0, -4)
+zoom = Vector2(30, 30)
+
+[node name="platformA" type="MeshInstance2D" parent="."]
+position = Vector2(0, 6)
+scale = Vector2(50, 1)
+mesh = SubResource("BoxMesh_1fkqn")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="platformA"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="platformA/StaticBody2D"]
+shape = SubResource("RectangleShape2D_hqflk")
+
+[node name="platformB" type="MeshInstance2D" parent="."]
+position = Vector2(42, 1)
+scale = Vector2(50, 1)
+mesh = SubResource("BoxMesh_1fkqn")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="platformB"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="platformB/StaticBody2D"]
+shape = SubResource("RectangleShape2D_hqflk")
+
+[node name="platformC" type="MeshInstance2D" parent="."]
+position = Vector2(91, -3)
+scale = Vector2(50, 1)
+mesh = SubResource("BoxMesh_1fkqn")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="platformC"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="platformC/StaticBody2D"]
+shape = SubResource("RectangleShape2D_hqflk")
+
+[node name="enemy" parent="." node_paths=PackedStringArray("pointA", "pointB") instance=ExtResource("2_h6tgw")]
+position = Vector2(23, 0)
+pointA = NodePath("pointA")
+pointB = NodePath("pointB")
+ChaseSpeed = 6.0
+PatrolSpeed = 3.0
+
+[node name="pointA" type="Marker2D" parent="enemy"]
+position = Vector2(-6, 0)
+
+[node name="pointB" type="Marker2D" parent="enemy"]
+position = Vector2(38, 0)

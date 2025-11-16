@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://cjla72b8twk0r"]
+
+[ext_resource type="Script" path="res://EmotionalArea.cs" id="1_kv5b1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7t3kj"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_11aj7"]
+radius = 10.0
+height = 30.0
+
+[node name="EmotionalArea" type="Area2D"]
+z_index = -1
+collision_layer = 16
+script = ExtResource("1_kv5b1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_7t3kj")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+self_modulate = Color(1, 0.211765, 1, 1)
+mesh = SubResource("CapsuleMesh_11aj7")

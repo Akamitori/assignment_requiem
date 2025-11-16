@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://4bnqpc0m0d5q"]
+
+[ext_resource type="Script" path="res://Enemy.cs" id="1_c6j8t"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_nmbpn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5hl2b"]
+size = Vector2(1, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j4wc7"]
+radius = 4.0
+
+[node name="MeshInstance2D" type="MeshInstance2D" node_paths=PackedStringArray("EnemyBody", "EnemyVision")]
+modulate = Color(0.279967, 0.279967, 0.279967, 1)
+self_modulate = Color(0.868069, 5.19812e-06, 5.77569e-07, 1)
+mesh = SubResource("BoxMesh_nmbpn")
+script = ExtResource("1_c6j8t")
+EnemyBody = NodePath("EnemyBody")
+EnemyVision = NodePath("VisionCone")
+
+[node name="EnemyBody" type="Area2D" parent="."]
+visible = false
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyBody"]
+shape = SubResource("RectangleShape2D_5hl2b")
+
+[node name="VisionCone" type="Area2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisionCone"]
+shape = SubResource("CircleShape2D_j4wc7")

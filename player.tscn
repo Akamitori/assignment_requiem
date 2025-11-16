@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://dor1lxkv1s8xu"]
+
+[ext_resource type="Script" path="res://Player.cs" id="1_7q5ra"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1oxxf"]
+radius = 0.5
+height = 2.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1xi3b"]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+collision_mask = 3
+script = ExtResource("1_7q5ra")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_1oxxf")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+mesh = SubResource("CapsuleMesh_1xi3b")
